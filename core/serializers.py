@@ -7,7 +7,7 @@ from .models import (
 )
 
 class RegisterSerializer(serializers.ModelSerializer):
-    password = serializers.CharField(write_only=True, min_legth=8)
+    password = serializers.CharField(write_only=True, min_length=8) 
     confirm_password = serializers.CharField(write_only=True)
 
     class Meta:
@@ -38,7 +38,7 @@ class RegisterSerializer(serializers.ModelSerializer):
 
 class LoginSerializer(serializers.Serializer):
     email = serializers.EmailField()
-    password = serializers.CharField(write_onlu=True)
+    password = serializers.CharField(write_only=True)
 
     def validate(self, attrs):
         user = authenticate(email=attrs['email'].lower(), password=attrs['password'])
